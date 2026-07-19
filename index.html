@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepResearch AI Agent | ChatGPT & Gemini Inspired Research</title>
+    <meta name="description" content="Autonomous AI research agent that searches the web, scrapes primary sources, extracts visual media, and synthesizes structured reports with critic evaluation.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation (ChatGPT / Claude Style) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <i class="fa-solid fa-brain-circuit"></i>
+                    </div>
+                    <span class="brand-name">DeepResearch <span class="badge">PRO</span></span>
+                </div>
+                <button class="icon-btn close-sidebar-btn" id="closeSidebarBtn" title="Close Sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <button class="new-chat-btn" id="newResearchBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>New Research Query</span>
+            </button>
+
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Research History</div>
+                <div class="history-list" id="historyList">
+                    <!-- Dynamic history items -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-menu-btn" id="openSettingsBtn">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>API & Pipeline Settings</span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Research Scientist</span>
+                        <span class="user-role">Agent Mode: Active</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-container">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="model-selector">
+                        <i class="fa-solid fa-robot model-icon"></i>
+                        <select id="modelSelect">
+                            <option value="mistral">Mistral Small 2506 (LangChain)</option>
+                            <option value="openai">OpenAI GPT-4o-Mini</option>
+                            <option value="auto" selected>Auto-Select Best Available LLM</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="status-indicator online">
+                        <span class="dot"></span>
+                        <span class="status-text">Pipeline API Ready</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat & Research Output Container -->
+            <div class="chat-viewport" id="chatViewport">
+                <!-- Welcome Banner / Hero State -->
+                <div class="welcome-container" id="welcomeContainer">
+                    <div class="hero-icon">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <h1>What topic would you like to research today?</h1>
+                    <p>DeepResearch deploys a multi-stage autonomous agent pipeline: Tavily Web Search ➔ Deep Web Scraping ➔ LLM Synthesizer ➔ Factual Critic Review.</p>
+                    
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" data-topic="Quantum Computing breakthroughs in 2026">
+                            <div class="suggestion-title"><i class="fa-solid fa-microchip"></i> Quantum Computing</div>
+                            <div class="suggestion-sub">Latest hardware & error correction updates</div>
+                        </button>
+                        <button class="suggestion-card" data-topic="CRISPR Gene Editing in Human Therapeutics">
+                            <div class="suggestion-title"><i class="fa-solid fa-dna"></i> CRISPR Genetics</div>
+                            <div class="suggestion-sub">Clinical trials & regulatory status</div>
+                        </button>
+                        <button class="suggestion-card" data-topic="AI in Drug Discovery and Protein Folding">
+                            <div class="suggestion-title"><i class="fa-solid fa-flask"></i> AI Drug Discovery</div>
+                            <div class="suggestion-sub">AlphaFold & molecular modeling</div>
+                        </button>
+                        <button class="suggestion-card" data-topic="James Webb Space Telescope recent astronomical findings">
+                            <div class="suggestion-title"><i class="fa-solid fa-telescope"></i> JWST Deep Space</div>
+                            <div class="suggestion-sub">Exoplanet atmospheric research</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Feed -->
+                <div class="chat-feed" id="chatFeed">
+                    <!-- Messages rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Input Bar (ChatGPT / Claude Style Floating Dock) -->
+            <div class="input-container">
+                <form id="researchForm" class="input-form">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="topicInput" 
+                            placeholder="Enter any research topic or question (e.g. 'Impact of Solid State Batteries in EV Industry')..." 
+                            rows="1" 
+                            required></textarea>
+                        <button type="submit" id="sendBtn" class="send-btn" title="Run AI Research Pipeline">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="input-footer">
+                    DeepResearch Agent v2.0 • Web Search + Content Extraction + Visual Photos + Critic Score Evaluation
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" id="settingsModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-key"></i> API Keys & Agent Settings</h3>
+                <button class="icon-btn" id="closeSettingsBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Configure your API credentials. If keys are left blank, the agent runs in full fallback demonstration mode with simulated web search and synthesis.</p>
+
+                <div class="form-group">
+                    <label for="tavilyKeyInput"><i class="fa-solid fa-magnifying-glass"></i> Tavily Search API Key</label>
+                    <input type="password" id="tavilyKeyInput" placeholder="tvly-xxxxxxxxxxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label for="mistralKeyInput"><i class="fa-solid fa-wind"></i> Mistral AI API Key</label>
+                    <input type="password" id="mistralKeyInput" placeholder="xxxxxxxxxxxxxxxxxxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label for="openaiKeyInput"><i class="fa-solid fa-brain"></i> OpenAI API Key (Optional)</label>
+                    <input type="password" id="openaiKeyInput" placeholder="sk-proj-xxxxxxxxxxxxxxxx">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSettingsBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveSettingsBtn">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div class="lightbox-backdrop" id="lightboxModal">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="closeLightboxBtn"><i class="fa-solid fa-xmark"></i></button>
+            <img id="lightboxImg" src="" alt="Full view">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
